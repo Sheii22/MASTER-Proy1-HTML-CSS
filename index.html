@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <!-- Nutrir la etiqueta <head> con metadatos suficientes, por ejemplo description, author, keywords, etc… -->
+
+
+    <!-- Codificación. Alfabeto: para que no salgan "símbolos raros" como rombos, círculos etc.
+                       Describe nuestro alfabeto, incluyendo la "ñ". -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive. Para que mi página web se adapte a distintos tamaños de pantalla(viewport):
+                     PC, móviles etc -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título -->
+    <title>Proy1: HTML + CSS. Portfolio de un personaje inventado</title>
+
+    <!-- Favicon = imagen del icono(pag. web) -->
+    <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+
+    <!-- Vincular el archivo CSS con el archivo HTML. -->
+    <link rel="stylesheet" href="./styles.css"> 
+
+    <!-- Descripción de mi página web: -->
+    <meta name="description" content="Explorando el punto donde las matemáticas se encuentran con el código. Soy estudiante de Matemática Computacional y en este portfolio muestro cómo transformo problemas abstractos en soluciones computacionales mediante algoritmos, datos y simulación.">
+
+    <!-- Autor -->
+    <meta name="author" content="Irina Etxebarria Smith - Estudiante de Matemática Computacional">
+
+    <!-- keywords => Describir el contenido de mi web mediante palabras clave(keywords) relacionadas con 
+                     mi perfil, habilidades y proyectos. -->
+    <meta name="keywords" content="portfolio, matemáticas, computación, programación, Python, Pandas, Matplotlib, Seaborn, NumPy, SciPy, modelado matemático, análisis de datos, optimización, simulación computacional ">
+
+    <!-- Para garantizar la compatibilidad de los navegadores -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <!-- Para los iconos de las redes sociales(GitHub y LinkedIn) en el footer.
+         Versión con Font Awesome (Iconos). Agregar el CDN en <head> : -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">           <!-- Aclaraciones para mí:
+                            + CDN significa Content Delivery Network (Red de Distribución de Contenido).  Es un sistema que almacena archivos (como iconos, CSS, JS) en servidores distribuidos por todo el mundo para que carguen más rápido.
+                            + Esta línea de código significa: “Carga los estilos e iconos de Font Awesome desde internet” -->
+</head>
+<body>
+
+    <header>  <!-- ENCABEZADO -->
+
+        <!-- Logotipo o título representativo -->
+        <h1> Portafolio de <strong>Irina Etxebarria Smith</strong></h1>
+
+
+        
+        <!-- Para adaptar el menú de navegación 
+        a tamaños de pantalla pequeños(MÓVILES):  
+            
+        MENÚ HAMBURGUESA: 
+            
+        Usando un input type="checkbox" oculto. Esto se conoce como el checkbox hack.
+            
+        Idea básica: 
+        El checkbox guarda el estado:
+            - marcado → menú abierto
+            - desmarcado → menú cerrado 
+
+        CSS detecta eso con: ":checked" 
+            
+        Nota: La clave importante esta línea de CSS: "#menu-toggle:checked ~ nav "
+              La cual significa: “cuando el checkbox esté marcado, selecciona nav”--> 
+        
+        <!-- Checkbox oculto -->
+        <input type="checkbox" id="menu-toggle">
+
+        <!-- Botón hamburguesa -->
+        <label for="menu-toggle" class="boton-hamburguesa">
+           ☰
+        </label>
+
+        <!-- nota: si pongo el menú hamburguesa después del nav no funciona el checkbox; no aparece el nav.(y si meto el menú hamburguesa dentro de un div tampoco)  -->
+
+        <!-- Menú de navegación ... con enlaces a las secciones principales. -->
+        <nav>
+
+            <ul> 
+
+                <!-- Tantos <li> como secciones principales tenga  -->
+
+                <!-- NO BORRAR ESTE COMENTARIO. Quiero que al hacer click en cada elemento del menú de navegación(Home, Sobre mi etc), el navegador me lleve al desarrollo de dicho elemento. Para ello, he asignado un id a cada elemento de la barra de navegación y luego los he enlazado.   -->
+
+                <li> 
+                    <!-- Enlace a una de las secciones principales: -->
+                    <a lang="en" href="#Hero">Home</a> <!-- Hero -->
+                </li>
+                <li> 
+                    <a href="#Sobre-mi">Sobre mi</a>
+                </li>
+                <li> 
+                    <a href="#Portafolio">Portafolio</a>
+                </li>
+                <li> 
+                    <a href="#Contacto">Contacto</a>
+                </li>
+            </ul> 
+
+        </nav>
+
+    </header>
+
+    <main>  <!-- Contenido principal -->
+
+        <!-- Hero: means SECCIÓN PRINCIPAL.
+                   Lo primero que ves al entrar en una página.
+                   Presentación: quién eres y qué haces. -->
+        <section id="Hero">  
+           
+            <!-- Flex. Colocar a la izquierda -->
+            <div>
+
+                <!-- Titular llamativo -->
+                <h2>Soy estudiante en Matemáticas y Computación. Apasionada por la resolución de problemas complejos mediante modelos matemáticos y programación.</h2>
+
+                <p><cite>“Primero resuelve el problema,
+                     luego escribe el código.”</cite> — John Johnson</p>
+            </div>
+            
+            <!-- Flex. Colocar a la derecha -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe9inD9Mjkfy6jy9oDoIRh1zOo1gPyuvi8QyZJV5wDnXwcVVyRt2Oo9u4wqP47FeosW9g&usqp=CAU" alt="Hero. Foto personaje inventado">
+
+             
+
+        </section>
+
+        <!-- Sobre Mí(About) -->
+        <section id="Sobre-mi">  
+
+            <h2>Sobre mí</h2>
+
+            <!-- Un apartado breve con información personal o profesional. -->
+             <p> Nací en Irún, Gipuzkoa, en el año 2003. Me mudé a Madrid para estudiar el Grado en Matemáticas y Computación en la Universidad Carlos III. Realizo mis estudios en inglés, los cuales tienen un fuerte componente en algoritmos y métodos numéricos. Estoy interesada en campos como la computación científica, la inteligencia artificial y el modelado matemático.  Tengo experiencia en análisis de datos, optimización y simulación computacional. </p>
+             
+             <p> Algunas de mis habilidades o skills son: Python, Jupyter Notebook, R, RStudio, MATLAB, Pandas, Matplotlib, Seaborn, NumPy y SciPy. </p>
+             
+             <p>Además de las matemáticas y la programación, me gusta la danza y el remo(cuando vivía en Irún, me apasionaba ver las regatas de traineras). A su vez, también considero importante cultivar mi interior y por ello, practico la disciplina espiritual llamada <a href="https://es.faluninfo.eu/background/whatisfalungong">Falun Dafa.</a></p>
+            
+        </section> 
+
+        <!-- Portafolio(proyectos) -->
+        <section id="Portafolio"> 
+
+            <h2>Portafolio</h2>
+            
+            <div class="proyectos-grid">
+
+                 <!-- Proyecto 1: -->
+                <article class="proyecto">
+
+                    <h3>Análisis de la Movilidad Urbana</h3>
+
+                    <img src="./img/Proy1.png" alt="Foto proyecto 1">
+                    
+                    <!-- Breve descripción -->
+                    <p>Proyecto de Análisis de Datos. <br>
+                    <strong>Breve descripción:</strong> <br>
+                    Este proyecto analiza datos de movilidad urbana para comprender los patrones de uso del tansporte público en una gran ciudad. El objetivo es identificar tendencias de afluencia, horas pico, rutas más utilizadas y factores que influyen en la demanda del servicio. <br>
+                    <strong>Tecnologías utilizadas:</strong> <br>
+                    Python, Pandas, Matplotlib, Seaborn y Jupyter Notebook</p>
+
+                </article>
+
+                <!-- Proyecto 2: -->
+                <article class="proyecto">
+
+                    <h3>Análisis de Datos de Ventas</h3>
+
+                    <img src="./img/Proy2.png" alt="Foto proyecto 2">
+
+                    <!-- Breve descripción -->
+                    <p>Exploración y visualización para la toma de decisiones. <br>
+                    <strong>Breve descripción:</strong> <br>
+                    Este proyecto consiste en el análisis exploratorio de datos de ventas de una tienda en línea durante el período 2021-2023. El objetivo principal es identificar patrones de comportamiento, tendencias de ventas, productos más populares y el impacto de factores como la estacionalidad y las categorías de productos. <br>
+                    <strong>Tecnologías utilizadas:</strong> <br>
+                    Python, Pandas, NumPy, Matplotlib y Seaborn</p>
+
+                </article>
+
+                <!-- Proyecto 3: -->
+                <article class="proyecto">
+                    
+                    <h3>Optimización de la Cartera de Inversión</h3>
+
+                    <img src="./img/proy3.png" alt="Foto proyecto 3">
+
+                    <!-- Breve descripción -->
+                    <p>Proyecto de Optimización Matemática. <br>
+                    <strong>Breve descripción:</strong> <br>
+                    Este proyecto consiste en la formulación y resolución de un problema de optimización para construir una cartera de inversión que maximice el rendimiento esperado para un nivel dado de riesgo, o minimice el riesgo para un rendimiento objetivo. Se moldea el problema como una optimización cuadrática con restricciones, donde variables de decisión representan el porcentaje de inversión en  cada activo financiero <br>
+                    <strong>Tecnologías utilizadas:</strong> <br>
+                    Python, NumPy, SciPy, Pandas y Matplotlib</p>
+
+                </article>
+
+                <!-- Proyecto 4: -->
+                <article class="proyecto">
+                    
+                    <h3>Simulación de la Dinámica de Partículas en un Fluido</h3>
+
+                    <img src="./img/proy4.png" alt="Foto proyecto 4">
+
+                    <!-- Breve descripción -->
+                    <p>Proyecto de Simulación Computacional. <br>
+                    <strong>Breve descripción:</strong> <br>
+                    Este proyecto implementa una simulación computacional del movimiento de un conjunto de partículas inmersas en un fluido bidimensional utilizando el método de Dinámica de Fluidos Computacional(CFD) acoplado con el método de Lagrange para el seguimiento de partículas. El objetivo es analizar cómo el flujo del fluido afecta el transporte y la dispersión de partículas a lo largo del tiempo.<br>
+                    <strong>Tecnologías utilizadas:</strong> <br>
+                    Python, NumPy, Matplotlib, SciPy y ParaView</p>
+                </article>
+
+            </div>
+            
+        </section>   
+
+        <!-- Contacto(formulario) -->
+        <section id="Contacto"> 
+
+
+            <!-- Formulario: -->
+            <form action="#" method="post">
+
+                <h2>Contacto</h2>
+
+                <!-- Nombre -->
+                <div class="form-elements">
+
+                   <label for="nombre">Introduce tu nombre:</label>
+                   <input type="text" name="nombre" id="nombre">
+
+                </div>
+                
+                <!-- email -->
+                <div class="form-elements">
+
+                    <label for="email">Introduce tu email:</label>
+                    <input type="email" name="email" id="email">
+
+                </div>
+                
+                <!-- Mensaje -->
+                <div class="form-elements">
+                    
+                    <label for="mensaje">Déjame un mensaje:</label>
+                    <input type="text" name="mensaje" id="mensaje">
+
+                </div>
+                
+                <!-- Botón de envío -->
+                <button type="submit">Enviar</button>
+
+            </form>
+ 
+        </section>
+
+    </main>
+
+    <footer>  <!-- Pie de página -->
+
+        <!-- Información adicional, como derechos de autor y enlaces a perfiles de redes sociales.-->
+
+
+        <!-- Enlaces a perfiles de redes sociales: -->
+          
+        <!--email-->
+        <div class="email">
+            <p>Email</p>
+            <div id="correos">
+                <a href="#">irinaEtxebarria@outlook.com</a>
+                <a href="#">irinaEtxebarria@gmail.com</a>
+            </div> 
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="redes-sociales">
+            <p>Redes sociales</p>
+            <div>
+                    <!-- GitHub(icono)-->
+                <a href="https://github.com/tuusuario" target="_blank" rel="noopener"             aria-label="GitHub">              <!-- target="_blank" → abre el enlace en otra pestaña. 
+                                                       rel="noopener" → Seguridad 
+                                                       aria-label → Accesibilidad -->
+
+                             <!-- fa-github → icono de GitHub. -->
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <!-- linkedIn(icono) -->
+                <a href="https://linkedin.com/in/tuusuario" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <!-- fa-linkedin → icono de LinkedIn. -->
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>     
+        </div>
+
+
+        <!-- Información de copyright(Derechos de autor) -->
+        <p class="copyright">© 2026 Irina Etxebarria Smith. Todos los derechos reservados.</p>
+          
+    </footer>
+    
+</body>
+</html>

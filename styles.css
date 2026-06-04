@@ -1,0 +1,882 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap'); /* (@import)Google fonts: Roboto Serif */
+
+
+/* ESTILOS GLOBALES - Enunciado: 3. Buenas prácticas en CSS. */
+
+/* 1. Reset/Normalize: (al inicio del archivo) para evitar diferencias visuales causadas 
+                        por los estilos predeterminados de cada navegador. */
+* {
+     /* (reset)LIMPIAR los estilos predeterminados del navegador */
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+
+     /* (@import)Google fonts: Roboto Serif */
+     font-family: "Roboto Serif", serif; /* Por defecto, para el cuerpo del txt */
+     
+     /* Nota para mí: Los navegadores web aplican estilos predeterminados (como márgenes, padding o tamaños de fuente) a los elementos HTML, pero estos varían entre navegadores (por ejemplo, Chrome, Firefox o Safari), lo que puede causar inconsistencias visuales(provocar que una misma página se vea diferente según el navegador). Incluir un "reset" o "normalize" al inicio del archivo CSS ayuda a mitigar esto. */
+ }
+
+/* 2. Variables: para no volverme loca cuando tengo que cambiar un valor reutilizable. */
+:root {
+
+
+    /* Paleta de COLORES: */
+
+    --primary-color: black; /* For txt */
+    --background-color: lightcyan;
+    --anchor-links-color: deepskyblue; 
+
+    /* Variable para el fondo del header y del footer.  */
+    --header-footer-back-color: gainsboro;
+
+    /* Variable para el fondo del nav para menú hamburguesa(mobile + tablet).  */
+    --nav-for-mobile-back-color: rgba(59, 58, 58, 0.41);
+    
+    /* Fondo del formulario(sección contacto): */
+    --main-section-contact-back-color: white;
+
+
+
+    /* ESPACIOS entre elementos: */
+
+    /* Esta variable(--spacing) es para "harmonía visual".
+       Es decir, para que todos los elementos en la web
+       tengan los mismos espacios y márgenes; 
+       no quede desalineado ni haga daño a los ojos.
+       
+       De manera que el header, cada "section" dentro del "main" 
+       y el "footer", TODOS TENGAN "padding: 20px;" */
+    --spacing: 20px; 
+
+    --espacio-entre-proyectos: 2rem;
+    --space-form-elements: 10px;
+
+
+
+    /* TIPOGRAFÍAS: */
+    --titulos: sans-serif;
+    --text-size: 16px;
+    
+}
+
+
+
+
+
+/* MAQUETAR ELEMENTO A ELEMENTO(Flex + Grid) - Enunciado: 4. Uso de Flexbox y Grid. */
+
+
+/* Mobile First: diseñar primero para móvil y después ampliar para pantallas grandes 
+                 mediante media queries. */
+
+
+/* body = header + main + footer */
+body{ 
+
+    /* Color fondo */
+    background-color: var(--background-color); 
+
+    /* Color txt */
+    color: var(--primary-color); 
+    
+
+    /* Tamaño txt */
+    font-size: var(--text-size); 
+
+
+    /* Colocación de los elementos */
+    display: flex;
+
+    /* Para maquetar el body uso una columna */
+    flex-direction: column;
+
+
+    /* Oculta todo lo que se salga horizontalmente de la pantalla.
+
+    Evitar scroll horizontal. Si un elemento se desborda a la derecha o izquierda, no se ve.
+    Mantiene la página “limpia” visualmente */
+    overflow-x: hidden; 
+
+    /* La altura mínima del elemento será el 100% de la pantalla visible.
+    El body ocupa toda la pantalla, incluso si hay poco contenido.
+    Permite centrar secciones fácilmente */
+    min-height: 100vh;
+     
+}
+
+
+/* header: h1 + (menú hamburguesa: input + label) + nav */
+header {
+
+     
+     /* Color fondo */
+     background-color: var(--header-footer-back-color); 
+
+
+     /* Colocación de los elementos: */
+     display: flex;
+
+     /* flex-direction: row;   (redundante)*/
+
+
+     /* Para que los elementos vayan cayendo cuando no quepan en el contenedor */
+     flex-wrap: wrap;
+
+     /* Para asegurar que los elementos del header no se junten demasiado */
+     gap: var(--spacing);
+
+     /* Quiero que el h1 y el menú hamburguesa o el menú de navegación(respectivamente)
+     estén "bastante" separados entre sí("space-between").*/
+     justify-content: space-between;
+          
+     align-items: center;
+    
+}
+h1, h2, h3 {  
+     
+     font-family: var(--titulos);
+}
+header h1{
+    
+     /* IMPORTANTE:
+     Para que los elementos no queden pegados a los bordes */
+     padding: var(--spacing); 
+     
+     max-width: 65%;
+}
+/* MENÚ HAMBURGUESA: 
+
+checkbox del Menú hamburguesa(header input) */
+#menu-toggle {
+
+     /* En los menús hamburguesa normalmente el checkbox se oculta:
+     y el usuario interactúa únicamente con el label, que representa el icono hamburguesa. 
+     Esa suele ser la solución más limpia para este patrón. */
+     display: none;
+     
+}
+/* MENÚ HAMBURGUESA: Botón hamburguesa(header label)*/
+.boton-hamburguesa {
+
+     /* Para que los elementos no queden pegados a los bordes */
+     padding: var(--spacing); 
+
+     font-size: 2rem;
+     color: white;
+
+     /* Le indica al usuario visualmente que 
+     “este elemento es interactivo y se puede hacer clic”. */
+     cursor: pointer;
+}
+/* Mostrar menú cuando checkbox está marcado */
+#menu-toggle:checked ~ nav {
+               /* El ~ significa: “nav debe estar DESPUÉS del checkbox” */
+
+
+     display: flex;
+     flex-direction: column;
+     gap: 1rem;
+
+}
+
+/* MENÚ DE NAVEGACIÓN. 
+
+nav = ul = li(a)*4   */
+nav {
+  
+     /* OCULTO el menú de navegación para MÓVILES
+     (mientras el checkbox no esté marcado:checked) */
+     display: none;
+
+
+
+     /* ---- Cuando el checkbox está marcado: checked ---- */
+
+
+     /* Para que los elementos no queden pegados a los bordes */
+     padding: var(--spacing); 
+
+     /* Quiero que el menú ocupe todo el ancho(para color de fondo) PARA MÓVILES 
+     y tablets(menú hamburguesa) */
+     width: 100%;
+
+     /* Color de fondo del nav SOLO PARA MÓVILES y tablets(menú hamburguesa) */
+     background-color: var(--nav-for-mobile-back-color) ;
+
+
+
+}
+/* Menú de navegación */
+nav ul {
+     
+     /* Para que los elementos de la lista no tengan el puntito al principio */
+     list-style-type: none; 
+     
+
+     /* Estoy maquetando los li-s(elementos de la lista "desordenada(ul)"). 
+        Es decir, los enlaces a las secciones principales del menú de navegación:
+
+     (PARA MÓVILES y tablets(menú hamburguesa) irán ordenados en columna(flex-direction: column) 
+     y desktop en fila(media queries)) */
+     display: flex;
+
+     position: static;
+     flex-direction: column;
+     gap: 2rem;
+     background: transparent;
+
+     /* Tiene que haber un espacio entre los elementos del menú de navegación
+        para que sea legible */
+     gap: var(--spacing);
+
+}
+
+/* Navegación */
+a {
+
+     text-decoration: none;
+
+     color: var(--primary-color);
+
+     /* el cursor del ratón cambia a una mano cuando pasa por encima del elemento.
+    (indicar al usuario elemento clicable.) */
+    cursor: pointer;
+}
+/* Al pasar el ratón por el link/anchor: */
+a:hover{
+
+     /* Recoge tanto los enlaces del header
+     como los del footer, por defecto. */
+
+     text-decoration: underline; /* Para que los anchor <a> estén subrayados */
+      
+     color: var(--anchor-links-color);
+
+}
+/* Fin maquetación header */
+
+
+
+/* ------------ main ------------------ */
+
+
+/* Sección Hero: 
+
+section(id="Hero") = div(h2 + p) + img */
+#Hero {
+
+     /* Para que los elementos no queden pegados a los bordes */
+     padding: var(--spacing); 
+
+
+     /* Imagen de fondo del hero: */
+
+     /* background-image: url( ...inspeccionar....src); */
+     background-image: url(https://media.istockphoto.com/id/1419539985/es/foto/f%C3%B3rmulas-matem%C3%A1ticas-brillantes-sobre-textura-azul-concepto-de-educaci%C3%B3n-conocimiento-y.jpg?s=1024x1024&w=is&k=20&c=AELD-nNKYF9_cUmvs9uo2KZqNt_kJ8zrmwQhQw6bAHs=);
+
+     /* Para que la imagen no se repita de manera consecutiva */
+     background-repeat: no-repeat;
+
+     /* Para que la imagen ocupe todo el hero */
+     background-size: cover;
+
+
+     /* Colocación de los elementos: */
+     display: flex;
+
+     /* flex-direction: row;    ....(redundante)*/
+     flex-direction: row;
+
+     /* Para que los elementos vayan cayendo cuando no quepan en el contenedor */
+     flex-wrap: wrap;
+
+     /* Espacio entre los elementos  */
+     gap: var(--spacing);
+
+
+}
+/* Maquetando el txt del hero( h2 + p = el <div> del hero): */
+#Hero > div {
+
+     /* Quiero que el div y la img del hero ocupen lo mismo( 50% del header cada uno). */
+     max-width: 50%;
+     
+     
+     display: flex;
+
+     /* Quiero que el h2 y el p aparezcan uno debajo del otro */
+     flex-direction: column;
+
+     /* Espacio entre los elementos  */
+     gap: var(--spacing);
+
+     /* Separación entre los elementos */
+     justify-content: space-around;
+}
+h2 {
+     font-size: 20px;
+}
+#Hero > p {
+
+     font-weight: bold;
+}
+img {
+
+     /* Para que las imágenes no se deformen 
+     (sino, hay un momento en que la imagen del hero se deforma en móviles): */
+
+     width: 200px;
+
+     /* La altura se calcula automáticamente manteniendo la proporción. */
+     height: auto;
+}
+
+
+/* Sección Sobre Mí(About):     
+
+section(id="Sobre-mi") = h2 + p*3 */
+#Sobre-mi {
+
+    /* Para que los elementos no queden pegados a los bordes */
+    padding: var(--spacing); 
+
+
+    /* Colocación de los elementos */
+    display: flex;
+
+    /* Para maquetar esta sección uso una columna */
+    flex-direction: column;
+
+    /* Tiene que haber un espacio entre los elementos para que sea más legible */
+    gap: var(--spacing);
+}
+p {
+
+    /* Define la altura entre líneas de texto.
+    Mejora la legibilidad de los párrafos.
+    Separa las líneas un 50% más del tamaño de la fuente */
+    line-height: 1.5;
+}
+
+
+/* Sección Portafolio(proyectos): 
+
+section(id="Portafolio") = h2 + div[article(h3 + img + p)*4] */   
+#Portafolio{
+
+     /* Para que los elementos no queden pegados a los bordes */
+     padding: var(--spacing);  
+
+
+     /* PARA MAQUETAR EL H2 junto con la galería de proyectos(<div class="proyectos-grid">)
+        sin tener que meter el h2 en la grilla, 
+        en este contenedor que abarca a todos, lo maqueto como el body;
+        mediante flex y una columna */
+     display: flex;
+     flex-direction: column;
+
+     /* Tiene que haber un espacio entre los elementos */
+     gap: var(--espacio-entre-proyectos); 
+
+     /* Para que los elementos vayan cayendo cuando no quepan en el contenedor */
+     flex-wrap: wrap;
+
+}
+/* div[article(h3 + img + p)*4] */
+.proyectos-grid {
+
+     display: grid;
+
+     /* Para móviles - 1 columna */
+     grid-template-columns: 1fr;
+
+
+     /* Tiene que haber un espacio entre los elementos */
+     gap: var(--espacio-entre-proyectos);
+
+}
+/* Maquetación común a todos los proyectos( <article> ):
+
+(main > section > div > article
+  o .proyectos-grid article) */
+.proyecto {
+
+  /* Maquetar(h3 + img + p): */
+     
+     display: flex;
+     flex-direction: column;
+
+     gap: var(--spacing);
+
+     flex-wrap: wrap;
+
+     /* Centrar los elementos: */
+     justify-content: start; /* Con "justify-content: center" los elementos se colocan verticalmente en posiciones distintas. */
+     align-items: center; 
+
+
+     /* Estilos visuales en cada proyecto
+      (padding, border, box-shadow, etc.): */
+     
+          /* Cada proyecto tenga:    */
+
+          /* Espacio interior */
+          padding: 1rem;
+
+          /* Borde */
+          border: 1px solid #ccc;
+          border-radius: 8px;
+
+          /* Sombra */
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+}
+/* Quiero maquetar solo las imágenes de los proyectos de la sección portafolio */
+.proyecto > img {
+
+    /* He ajustado el ancho de las imágenes porque eran demasiado grandes */
+    width: 75%;
+
+    /* Para que las imágenes no se vean borrosas */
+    object-fit: cover;
+
+    /* Por si alguna imagen ha perdido su centro/eje
+       (para que las imágenes se vean mejor). */
+    object-position: center;
+
+}
+
+
+/* Sección Contacto: 
+
+section(id="Contacto") = form[h2 + [div(label + input)]*3 + button] */
+#Contacto{
+     
+     /* Para que los elementos no queden pegados a los bordes */
+     padding: var(--spacing); 
+
+
+     /* Fondo: */
+     background-color: var(--main-section-contact-back-color);
+ 
+
+     /* Colocación del formulario: */
+
+     display: flex;
+     flex-direction: column;
+
+     /* CENTRAR EL FORMULARIO: */
+     justify-content: center;
+     align-items: center;
+
+}
+/* form[h2 + [div(label + input)]*3 + button] */
+form {
+
+     display: flex;
+     flex-direction: column;
+
+     gap: var(--spacing);
+
+     /* Para que los elementos vayan cayendo cuando no quepan en el contenedor */
+     flex-wrap: wrap;
+
+     /* Centrar los elementos: */
+     justify-content: center;
+     align-items: start; /* Para que los elementos estén alineados en la izq */
+
+
+     /* Estilos visuales(padding, border, box-shadow, etc.)
+      para el formulario(quiero que éste esté dentro de un recuadro): */
+
+          /* Espacio interior */
+          padding: 1rem;
+
+          /* Borde */
+          border: 1px solid #ccc;
+          border-radius: 8px;
+
+          /* Sombra */
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+          /* Fondo del formulario: */
+          background-color: var(--background-color);
+}
+/* Quiero que el h2("Contacto") ...  */
+#Contacto > form > h2 {
+          
+     /* ... esté un poco más alejado del formulario. */
+     margin-bottom: 1rem;
+}
+/* Maquetar(label + input): */
+.form-elements {
+
+     display: flex;
+     flex-direction: column;
+
+     gap: var(--space-form-elements);
+
+     /* Para que los elementos vayan cayendo cuando no quepan en el contenedor */
+     flex-wrap: wrap;
+
+}
+
+
+/* Quiero que el h2("Contacto") y el botón estén centrados 
+mientras que los label tienen que estar alineados a la izquierda. */
+form label {
+  text-align: left;
+}
+form h2, button {
+  align-self: center;
+}
+
+
+/* Maquetar el botón del formulario: */
+button {
+
+    /* Quitar el estilo por defecto */
+    appearance: none;
+
+
+    /* Espaciado interno */
+    padding: 8px;
+
+    /* Fondo */
+    background-color: var(--nav-for-mobile-back-color);
+
+    /* Color */
+    color: var(--primary-color);
+
+    /* Borde(opcional) */
+    border: 1px solid black;
+    /* Radio */
+    border-radius: 4px;
+
+    /* el cursor del ratón cambia a una mano cuando pasa por encima del elemento.
+    (indica al usuario elemento clicable.) */
+    cursor: pointer;
+}
+/* Al pasar el ratón por el botón: */
+button:hover {
+
+     background-color: var(--anchor-links-color);
+     color: var(--background-color);
+}
+
+
+
+/* Footer(Pie de página): 
+
+Footer = div[p + div(a*2)] + div[p + div(a(i)*2)] + p */
+footer{
+
+    /* Para que los elementos no queden pegados a los bordes */
+    padding: var(--spacing);  
+
+
+    /* Color de fondo del header y el footer.*/
+    background-color: var(--header-footer-back-color);
+
+    
+    /* Para móviles - 1 columna: */
+    display: flex;
+    flex-direction: column;
+
+    /* Espacio entre los elementos  */
+    gap: var(--espacio-entre-proyectos);
+
+}
+/* En el footer, maquetar las dos direcciones de email(correo electrónico) + p */
+.email {
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+
+}
+/* En el footer, maquetar las dos direcciones de email(correo electrónico) */
+#correos {
+
+     display: flex;
+     flex-direction: column; 
+}
+.redes-sociales {
+     
+     display: flex;
+     flex-direction: column;
+     gap: var(--spacing);
+
+}
+/* En el footer, maquetar la letra: "email" y "redes sociales" */
+footer > div > p {
+
+     color: rgb(56, 55, 55);
+
+     /* Poner el texto en negrita */
+     font-weight: bold;
+}
+/* Quiero que el p(copyright) del footer esté un poco más alejado de los demás elementos. */
+.copyright {
+    margin-top: auto;
+}
+
+
+
+
+
+/* RESPONSIVE. 
+   Adaptación a distintos tamaños de pantalla(viewport) - Enunciado: 5. Diseño Responsive. */
+
+  /* Dispositivo	Resultado
+     móvil	     1 columna
+     tablet	     2 columnas
+     desktop	     3–4 columnas */
+
+
+  /* Mobile First: diseñar primero para móvil y después ampliar para pantallas grandes. */
+
+
+/* Tablets(pink) */
+@media screen and (min-width: 640px){
+
+     body{
+     
+          /* PRUEBA:
+          Solo para darme cuenta cuándo está en formato tablets.
+          Al terminar el Diseño Responsive, COMENTAR ESTA LÍNEA*/
+          /* background-color: rgba(238, 50, 157, 0.59);  */
+
+          display: block;  /* Para que no me de error(visible por defecto). */
+     }
+
+     /* ------------ header ------------------ 
+     
+     Como para tablets también he utilizado el menú hamburguesa porque queda mejor, no tengo nada que modificar para este formato. */
+     
+          
+     /* ------------ main ------------------ */
+
+
+     /* Sección Portafolio(proyectos) */
+
+                      /* div[article(h3 + img + p)*4] */
+     .proyectos-grid {
+
+
+          /* Para tablets - 2 columnas */
+          grid-template-columns: repeat(2, 1fr);
+                                /* 2 columnas de 1fr de tamaño cada una */
+          
+     }
+
+
+     /* ------------ footer ------------------ */
+
+     footer{
+
+         /* Colocación de los elementos */
+         display: grid;
+
+
+         /* Definir el número de filas y columnas: */
+
+         grid-template-rows: repeat(2, 1fr);
+                             /* 2 filas de 1fr de tamaño cada una */
+
+         grid-template-columns: repeat(4, 1fr);
+                                /* 4 columnas de 1fr de tamaño cada una */    
+
+         /* Separación entre elementos */
+         gap: var(--spacing);      
+         
+
+         /* Centrar los 3 elementos dentro del footer: */
+         justify-items: center;
+         align-items: start; /* Con "align-items: center" los elementos se colocan verticalmente en posiciones distintas. */
+         justify-content: center;
+         align-content: center;
+         text-align: center;
+     }
+     .email {
+
+          /* Colocación del div de los email-s en la grilla */
+
+          /* grid-row-start: 1;
+             grid-row-end: 2; */
+             grid-row: 1 / 2;
+
+          /* grid-column-start: 1;
+             grid-column-end: 3; */
+             grid-column: 1 / 3; 
+     }
+     .redes-sociales {
+
+          /* Colocación del div de las redes sociales en la grilla */
+
+          /* grid-row-start: 1;
+             grid-row-end: 2; */
+             grid-row: 1 / 2;
+
+          /* grid-column-start: 3;
+             grid-column-end: 5; */
+             grid-column: 3 / 5; 
+     }
+     .copyright {
+
+          /* Colocación del p del copyright en la grilla */
+
+          /* grid-row-start: 2;
+             grid-row-end: 3; */
+             grid-row: 2 / 3;
+
+          /* grid-column-start: 2;
+             grid-column-end: 4; */
+             grid-column: 2 / 4; 
+     }
+     
+}
+/* desktop / PC / Escritorio / Pantallas grandes (green)*/
+@media screen and (min-width: 1024px){
+
+     body{
+     
+          /* PRUEBA:
+          Solo para darme cuenta cuándo está en formato desktop.
+          Al terminar el Diseño Responsive, COMENTAR ESTA LÍNEA*/
+          /* background-color: rgba(66, 198, 9, 0.616);  */
+          
+          display: block;  /* Para que no me de error(visible por defecto). */
+     }
+
+
+     /* ------------ header ------------------ */
+
+
+     /* Menú hamburguesa(label) - OCULTO */
+     .boton-hamburguesa {
+
+          display: none;
+     }    
+     /* MENÚ DE NAVEGACIÓN */
+     nav {
+
+          /* Quiero que el menú de navegación sea visible para desktop /escritorio */
+          display: block; /* visible por defecto */
+          
+          /* Para desktop, no quiero el fondo oscuro para el nav */
+          background-color: var(--header-footer-back-color);
+
+          /* Para desktop no quiero que el menú ocupe todo el ancho del header */
+          width: 40%;
+
+     }
+     /* Menú de navegación */
+     nav ul {
+               
+          /* Para el escritorio, los elementos del menú de navegación 
+          se ven en la misma fila */
+          flex-direction: row;
+     }
+     
+     
+     /* ------------ main ------------------ */
+
+
+     /* Sección Hero */
+     #Hero {
+
+          justify-content: space-between;
+     }
+
+     /* Sección Portafolio(proyectos) */
+
+                      /* div[article(h3 + img + p)*4] */
+     .proyectos-grid {
+
+
+          /* Para desktop - 3–4 columnas */
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                                /* auto-fit = CSS decide cuántas columnas caben.
+                                
+                                   Cada proyecto tiene: 
+                                   - Tamaño mínimo de 280px.
+                                   - Tamaño máximo de 1fr(se expanden automáticamente).*/
+          
+     }
+     
+     /* Sección Contacto(formulario) */
+
+     /* Maquetar(label + input) del formulario para desktop: */
+     .form-elements {
+
+          flex-direction: row;
+     }
+
+
+     /* ------------ footer ------------------ */
+
+     footer{
+
+         /* Colocación de los elementos */
+         display: grid;
+
+
+         /* Definir el número de filas y columnas: */
+
+         grid-template-rows: repeat(2, 1fr);
+                             /* 2 filas de 1fr de tamaño cada una */
+
+         grid-template-columns: repeat(4, 1fr);
+                                /* 4 columnas de 1fr de tamaño cada una */    
+
+         /* Separación entre elementos */
+         gap: var(--spacing);      
+         
+
+         /* Centrar los 3 elementos dentro del footer: */
+         justify-items: center;
+         align-items: start; /* Con "align-items: center" los elementos se colocan verticalmente en posiciones distintas. */
+         justify-content: center;
+         align-content: center;
+         text-align: center;
+     }
+     .email {
+
+          /* Colocación del div de los email-s en la grilla */
+
+          /* grid-row-start: 1;
+             grid-row-end: 2; */
+             grid-row: 1 / 2;
+
+          /* grid-column-start: 1;
+             grid-column-end: 3; */
+             grid-column: 1 / 3; 
+     }
+     .redes-sociales {
+
+          /* Colocación del div de las redes sociales en la grilla */
+
+          /* grid-row-start: 1;
+             grid-row-end: 2; */
+             grid-row: 1 / 2;
+
+          /* grid-column-start: 3;
+             grid-column-end: 5; */
+             grid-column: 3 / 5; 
+     }
+     .copyright {
+
+          /* Colocación del p del copyright en la grilla */
+
+          /* grid-row-start: 2;
+             grid-row-end: 3; */
+             grid-row: 2 / 3;
+
+          /* grid-column-start: 2;
+             grid-column-end: 4; */
+             grid-column: 2 / 4; 
+     }     
+}
+     
